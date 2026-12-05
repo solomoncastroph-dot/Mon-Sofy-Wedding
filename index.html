@@ -43,7 +43,6 @@
   </script>
 
   <style>
-    /* Custom subtle botanical paper grain & animations */
     body {
       background-color: #7D8B76;
       background-image: radial-gradient(circle at 50% 0%, rgba(243, 236, 216, 0.08) 0%, transparent 70%);
@@ -59,7 +58,6 @@
       background-size: 24px 24px, 100% 100%;
     }
 
-    /* Envelope Opening Transitions */
     #envelope-overlay {
       transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -100,7 +98,6 @@
       animation: pulseGlow 2.4s infinite;
     }
 
-    /* Scroll reveal utility */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -112,7 +109,6 @@
       transform: translateY(0);
     }
 
-    /* Sound bar equalizer animation */
     @keyframes eqBar {
       0%, 100% { height: 4px; }
       50% { height: 14px; }
@@ -140,7 +136,7 @@
     <source src="Been%20So%20Good%20_%20Elevation%20Worship%20_%20Piano%20Cover%20by%20James.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- Floating Music Control Button (Visible after opening) -->
+  <!-- Floating Music Control Button -->
   <button
     id="audio-toggle-btn"
     aria-label="Toggle Background Music"
@@ -160,20 +156,17 @@
   <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#768470]">
     <div class="relative w-full max-w-md sage-card rounded-3xl shadow-2xl border border-cream/30 overflow-hidden px-6 py-12 text-center flex flex-col items-center justify-between min-h-[540px]">
 
-      <!-- Subtle Envelope Flap SVG Top -->
       <svg class="flap-top absolute top-0 left-0 w-full h-44 pointer-events-none opacity-35" viewBox="0 0 400 180" preserveAspectRatio="none">
         <path d="M0,0 L200,145 L400,0" fill="none" stroke="#F3ECD8" stroke-width="2"/>
         <path d="M0,0 L200,138 L400,0 Z" fill="rgba(243,236,216,0.08)"/>
       </svg>
 
-      <!-- Top Monogram Header -->
       <div class="pt-2 z-10">
         <span class="font-serif italic text-sm tracking-[0.28em] uppercase text-cream/80">
           Mon &amp; Sofy
         </span>
       </div>
 
-      <!-- Invitation Header Text -->
       <div class="mt-2 space-y-2 z-10">
         <p class="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-cream/90 font-medium">
           You’re Invited To Our Wedding
@@ -188,7 +181,6 @@
         </p>
       </div>
 
-      <!-- Wax Seal Monogram Button -->
       <div class="my-6 z-10 flex flex-col items-center">
         <button
           id="open-invite-btn"
@@ -220,7 +212,6 @@
         </p>
       </div>
 
-      <!-- Bottom Envelope Line -->
       <div class="w-full border-t border-cream/20 pt-3 text-[11px] tracking-[0.2em] uppercase text-cream/70">
         Bonifacio Global City, Taguig
       </div>
@@ -236,14 +227,11 @@
     <!-- CARD 1: MAIN INVITATION & CEREMONY                      -->
     <!-- ======================================================= -->
     <section class="sage-card relative rounded-3xl shadow-2xl border border-cream/25 overflow-hidden text-center">
-
       <div class="px-6 sm:px-10 pt-10 pb-10">
-        <!-- Subtitle -->
         <p class="text-xs sm:text-sm tracking-[0.26em] uppercase text-cream/95 font-normal">
           YOU’RE INVITED TO OUR WEDDING
         </p>
 
-        <!-- Flowing Script Couple Names with Decorative Loops -->
         <div class="relative my-8 sm:my-10 w-full flex flex-col items-center justify-center select-none">
           <svg
             class="w-full max-w-lg h-auto overflow-visible"
@@ -252,7 +240,6 @@
             xmlns="http://www.w3.org/2000/svg"
             aria-label="mon + sofy"
           >
-            <!-- Top-left sweeping flourish flowing seamlessly into "mon" -->
             <path
               d="M -25 110 C 12 126, 48 106, 66 96 C 84 86, 94 114, 78 118 C 62 122, 62 94, 86 72 C 118 42, 168 58, 212 62 C 244 65, 266 56, 276 42"
               stroke="#F3ECD8"
@@ -260,8 +247,6 @@
               stroke-linecap="round"
               stroke-linejoin="round"
             />
-
-            <!-- "mon" in flowing script -->
             <text
               x="338"
               y="56"
@@ -272,14 +257,10 @@
             >
               mon
             </text>
-
-            <!-- Hand-drawn style "+" sign -->
             <g stroke="#F3ECD8" stroke-linecap="round">
               <path d="M 300 112 L 298 140" stroke-width="3.2" />
               <path d="M 285 126 L 313 125" stroke-width="3.2" />
             </g>
-
-            <!-- "sofy" in flowing script -->
             <text
               x="256"
               y="220"
@@ -290,8 +271,6 @@
             >
               sofy
             </text>
-
-            <!-- Bottom-right sweeping flourish extending smoothly from the "y" in "sofy" -->
             <path
               d="M 314 206 C 344 188, 388 198, 428 206 C 474 215, 514 196, 524 166 C 530 148, 508 140, 504 156 C 500 172, 528 176, 550 158 C 574 138, 600 132, 625 138"
               stroke="#F3ECD8"
@@ -302,9 +281,7 @@
           </svg>
         </div>
 
-        <!-- Date & Ceremony Grid -->
         <div class="mt-6 pt-6 border-t border-cream/20 flex flex-col items-center">
-          <!-- Wedding Date -->
           <h2 class="font-serif text-4xl sm:text-5xl font-medium tracking-[0.22em] text-cream">
             01 • 27 • 27
           </h2>
@@ -313,7 +290,6 @@
             3:30 PM WEDNESDAY
           </p>
 
-          <!-- Ceremony Venue -->
           <div class="mt-5 space-y-1.5">
             <h3 class="font-serif text-xl sm:text-2xl font-semibold tracking-[0.14em] uppercase text-cream">
               VICTORY BGC CHURCH
@@ -323,7 +299,6 @@
             </p>
           </div>
 
-          <!-- Action Buttons: Ceremony Map & Add to Calendar -->
           <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md">
             <a
               href="https://www.google.com/maps/search/?api=1&query=Victory+BGC+Church+32nd+St+cor+University+Parkway+Bonifacio+Global+City+Taguig"
@@ -351,7 +326,6 @@
             </a>
           </div>
 
-          <!-- Live Countdown Timer -->
           <div class="mt-8 w-full max-w-md bg-sage-deep/35 rounded-2xl p-4 border border-cream/20">
             <p class="text-[10px] tracking-[0.25em] uppercase text-cream/80 mb-3">
               Counting Down To Forever
@@ -384,7 +358,6 @@
     <!-- ======================================================= -->
     <section class="sage-card reveal relative rounded-3xl shadow-2xl border border-cream/25 overflow-hidden px-6 sm:px-10 py-10 text-center space-y-10">
 
-      <!-- Script Header: "wedding details" -->
       <div class="flex items-center justify-center gap-3">
         <span class="h-[1px] w-10 sm:w-16 bg-cream/60"></span>
         <h2 class="font-script text-5xl sm:text-6xl text-cream tracking-wide">
@@ -430,7 +403,6 @@
           Let’s celebrate in comfort and style! We invite everyone to come in their most comfortable casual attire.
         </p>
 
-        <!-- Color Palette Swatches Card -->
         <div class="bg-cream-light rounded-2xl p-4 sm:p-5 max-w-sm mx-auto shadow-md text-sage-deep">
           <div class="grid grid-cols-3 gap-3">
             <div class="flex flex-col items-center">
@@ -448,7 +420,6 @@
           </div>
         </div>
 
-        <!-- Footwear Note -->
         <div class="bg-sage-deep/35 rounded-2xl p-4 sm:p-5 border border-cream/25 max-w-md mx-auto text-left sm:text-center">
           <p class="text-xs font-semibold tracking-[0.15em] uppercase text-[#F4E7A1] mb-1">
             👟 A LITTLE NOTE ABOUT FOOTWEAR!
@@ -464,7 +435,7 @@
       <!-- RSVP & GIFTS SECTION -->
       <div class="grid grid-cols-1 gap-6 text-left">
 
-        <!-- RSVP BOX -->
+        <!-- RSVP BOX (CONNECTED TO GOOGLE SHEETS) -->
         <div class="rounded-2xl border border-cream/55 bg-sage-deep/25 p-5 sm:p-6 space-y-4">
           <div class="text-center">
             <h3 class="font-serif text-2xl tracking-[0.2em] uppercase text-cream font-semibold">
@@ -476,13 +447,13 @@
             </p>
           </div>
 
-          <!-- Interactive Quick-RSVP Form -->
-          <div class="space-y-3 pt-1">
+          <form id="rsvp-form" class="space-y-3 pt-1">
             <div>
-              <label for="guest-name" class="block text-[11px] uppercase tracking-wider text-cream/85 mb-1">Your Full Name(s)</label>
+              <label for="guest-name" class="block text-[11px] uppercase tracking-wider text-cream/85 mb-1">Your Full Name(s) *</label>
               <input
                 id="guest-name"
                 type="text"
+                required
                 placeholder="e.g., Juan & Maria Dela Cruz"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-cream/95 text-sage-deep placeholder-sage-dark/60 text-sm focus:outline-none focus:ring-2 focus:ring-gold"
               />
@@ -507,32 +478,52 @@
               </button>
             </div>
 
-            <!-- Action Buttons: Copy Message or Send SMS to 09451767069 -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div>
+              <label for="guest-notes" class="block text-[11px] uppercase tracking-wider text-cream/85 mb-1">Message to us!</label>
+              <input
+                id="guest-notes"
+                type="text"
+                placeholder="e.g., Seat count, dietary notes, or wishes"
+                class="w-full px-3.5 py-2 rounded-xl bg-cream/95 text-sage-deep placeholder-sage-dark/60 text-sm focus:outline-none focus:ring-2 focus:ring-gold"
+              />
+            </div>
+
+            <!-- Primary Submit to Google Sheets -->
+            <button
+              type="submit"
+              id="submit-rsvp-btn"
+              class="w-full py-3 px-4 rounded-xl bg-cream text-sage-deep hover:bg-cream-light font-semibold text-xs tracking-[0.15em] uppercase shadow-md transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span id="submit-rsvp-label">Confirm RSVP Online</span>
+            </button>
+
+            <!-- Confirmation Banner after submitting -->
+            <div id="rsvp-success-box" class="hidden rounded-xl bg-cream/15 border border-cream/40 px-3.5 py-2.5 text-center text-xs text-cream">
+              Thank you! Your RSVP has been recorded on our guest list.
+            </div>
+
+            <!-- Secondary Options: SMS or Copy for Messenger -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
               <a
                 id="sms-rsvp-link"
                 href="sms:09451767069?body=Hi%20Mon%20%26%20Sofy!%20This%20is%20[Your%20Name].%20RSVP%20for%20your%20wedding%20on%20Jan%2027,%202027:%20Joyfully%20Accepts!"
-                class="py-2.5 px-4 rounded-xl bg-cream text-sage-deep hover:bg-cream-light font-semibold text-xs tracking-wider uppercase text-center shadow transition flex items-center justify-center gap-1.5"
+                class="py-2 px-3 rounded-xl bg-sage-deep/60 hover:bg-sage-deep text-cream border border-cream/35 font-medium text-[11px] tracking-wider uppercase text-center transition flex items-center justify-center gap-1.5"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
-                </svg>
                 Send via SMS
               </a>
 
               <button
                 type="button"
                 id="copy-rsvp-btn"
-                class="py-2.5 px-4 rounded-xl bg-sage-deep/70 hover:bg-sage-deep text-cream border border-cream/40 font-medium text-xs tracking-wider uppercase transition flex items-center justify-center gap-1.5"
+                class="py-2 px-3 rounded-xl bg-sage-deep/60 hover:bg-sage-deep text-cream border border-cream/35 font-medium text-[11px] tracking-wider uppercase transition flex items-center justify-center gap-1.5"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
-                </svg>
                 Copy for Messenger
               </button>
             </div>
 
-            <!-- Copyable Contact Number -->
             <div class="pt-2 border-t border-cream/15 flex items-center justify-between text-xs text-cream/90">
               <span>RSVP Contact: <strong class="tracking-wider">09451767069</strong></span>
               <button
@@ -543,7 +534,7 @@
                 Copy Number
               </button>
             </div>
-          </div>
+          </form>
         </div>
 
         <!-- A NOTE ON GIFTS -->
@@ -558,7 +549,6 @@
             Should you wish to bless us further as we begin this new chapter together, a monetary gift would be sincerely appreciated, or you can surprise us in your own special way.
           </p>
 
-          <!-- Toggleable Gift Info Tabs (BPI & GCash) -->
           <div class="pt-2">
             <div class="inline-flex rounded-xl bg-sage-deep/50 p-1 border border-cream/25">
               <button
@@ -653,7 +643,9 @@
   </main>
 
   <script>
-    // Toast helper
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
+    const GOOGLE_SCRIPT_URL = https://script.google.com/macros/s/AKfycbzFYP7_D9x_XOmnYcJjM8L6T1IoC-ds0tBB5RrPWc6Zia44IBs5hmqQb3Dp8BzI4KBs0A/exec;
+
     function showToast(message) {
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toast-message');
@@ -665,7 +657,7 @@
       window.__toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', 'translate-y-3');
-      }, 2400);
+      }, 2600);
     }
 
     // Background MP3 audio controls
@@ -711,7 +703,6 @@
       }
     });
 
-    // Open Envelope handler
     function openInvitation() {
       const overlay = document.getElementById('envelope-overlay');
       const mainContent = document.getElementById('invitation-content');
@@ -751,7 +742,6 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Scroll reveal for cards
     function triggerReveal() {
       const reveals = document.querySelectorAll('.reveal');
       reveals.forEach((el) => {
@@ -763,15 +753,17 @@
     }
     window.addEventListener('scroll', triggerReveal, { passive: true });
 
-    // RSVP selection & message generation
+    // RSVP selection, Google Sheets submission, & SMS/Copy helpers
     let selectedStatus = 'Joyfully Accepts';
     const choiceBtns = document.querySelectorAll('.rsvp-choice-btn');
     const guestInput = document.getElementById('guest-name');
+    const notesInput = document.getElementById('guest-notes');
     const smsLink = document.getElementById('sms-rsvp-link');
 
     function buildRsvpMessage() {
       const name = guestInput.value.trim() || '[Your Name]';
-      return `Hi Mon & Sofy! This is ${name}. RSVP for your wedding on Jan 27, 2027: ${selectedStatus}!`;
+      const notes = notesInput.value.trim();
+      return `Hi Mon & Sofy! This is ${name}. RSVP for your wedding on Jan 27, 2027: ${selectedStatus}!${notes ? ' (' + notes + ')' : ''}`;
     }
 
     function syncSmsHref() {
@@ -790,7 +782,51 @@
     });
 
     guestInput.addEventListener('input', syncSmsHref);
+    notesInput.addEventListener('input', syncSmsHref);
     syncSmsHref();
+
+    document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = guestInput.value.trim();
+      if (!name) {
+        showToast('Please enter your name first.');
+        guestInput.focus();
+        return;
+      }
+
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+        showToast('Please add your Google Apps Script URL first.');
+        return;
+      }
+
+      const submitBtn = document.getElementById('submit-rsvp-btn');
+      const submitLabel = document.getElementById('submit-rsvp-label');
+      const successBox = document.getElementById('rsvp-success-box');
+
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Sending RSVP...';
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            name: name,
+            status: selectedStatus,
+            notes: notesInput.value.trim()
+          })
+        });
+
+        successBox.classList.remove('hidden');
+        showToast('RSVP sent to Mon & Sofy!');
+        submitLabel.textContent = 'RSVP Confirmed ✓';
+      } catch (_) {
+        showToast('Could not submit online—try SMS or Messenger.');
+        submitBtn.disabled = false;
+        submitLabel.textContent = 'Confirm RSVP Online';
+      }
+    });
 
     document.getElementById('copy-rsvp-btn').addEventListener('click', async () => {
       try {
