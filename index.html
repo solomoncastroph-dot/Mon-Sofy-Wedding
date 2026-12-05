@@ -48,6 +48,12 @@
       background-image: radial-gradient(circle at 50% 0%, rgba(243, 236, 216, 0.08) 0%, transparent 70%);
       color: #F3ECD8;
       overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a {
+      touch-action: manipulation;
+      cursor: pointer;
     }
 
     .sage-card {
@@ -59,18 +65,18 @@
     }
 
     #envelope-overlay {
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #envelope-overlay.opened {
       opacity: 0;
-      transform: scale(1.06);
+      transform: scale(1.05);
       pointer-events: none;
     }
 
     .flap-top {
       transform-origin: top center;
-      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     #envelope-overlay.opening .flap-top {
@@ -78,11 +84,11 @@
     }
 
     .wax-seal {
-      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
     }
 
-    .wax-seal:hover {
-      transform: scale(1.06);
+    .wax-seal:active {
+      transform: scale(0.96);
     }
 
     @keyframes pulseGlow {
@@ -132,13 +138,14 @@
   </div>
 
   <!-- Background Piano Audio -->
-  <audio id="bg-music" loop preload="auto">
+  <audio id="bg-music" loop preload="metadata" playsinline>
     <source src="Been%20So%20Good%20_%20Elevation%20Worship%20_%20Piano%20Cover%20by%20James.mp3" type="audio/mpeg" />
   </audio>
 
   <!-- Floating Music Control Button -->
   <button
     id="audio-toggle-btn"
+    type="button"
     aria-label="Toggle Background Music"
     class="hidden fixed top-4 right-4 z-40 bg-cream/95 hover:bg-cream text-sage-deep px-3.5 py-2 rounded-full shadow-lg border border-gold/60 backdrop-blur-sm flex items-center gap-2 text-xs font-medium tracking-wider uppercase transition-transform active:scale-95"
   >
@@ -153,8 +160,8 @@
   <!-- ========================================================= -->
   <!-- 1. ANIMATED ENVELOPE COVER SCREEN (TAP TO OPEN + AUDIO)   -->
   <!-- ========================================================= -->
-  <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#768470]">
-    <div class="relative w-full max-w-md sage-card rounded-3xl shadow-2xl border border-cream/30 overflow-hidden px-6 py-12 text-center flex flex-col items-center justify-between min-h-[540px]">
+  <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#768470] overflow-y-auto">
+    <div class="relative w-full max-w-md sage-card rounded-3xl shadow-2xl border border-cream/30 overflow-hidden px-6 py-10 text-center flex flex-col items-center justify-between min-h-[500px]">
 
       <svg class="flap-top absolute top-0 left-0 w-full h-44 pointer-events-none opacity-35" viewBox="0 0 400 180" preserveAspectRatio="none">
         <path d="M0,0 L200,145 L400,0" fill="none" stroke="#F3ECD8" stroke-width="2"/>
@@ -181,14 +188,14 @@
         </p>
       </div>
 
-      <div class="my-6 z-10 flex flex-col items-center">
+      <div class="my-6 z-20 flex flex-col items-center">
         <button
           id="open-invite-btn"
           type="button"
-          class="wax-seal pulse-seal group relative w-28 h-28 rounded-full bg-gradient-to-br from-[#F6EFE0] via-[#E5D5B5] to-[#CBB68E] p-1.5 shadow-2xl cursor-pointer focus:outline-none"
+          class="wax-seal pulse-seal group relative w-28 h-28 rounded-full bg-gradient-to-br from-[#F6EFE0] via-[#E5D5B5] to-[#CBB68E] p-1.5 shadow-2xl focus:outline-none"
           aria-label="Tap to Open Wedding Invitation"
         >
-          <div class="w-full h-full rounded-full border-2 border-[#B9A278]/70 flex flex-col items-center justify-center bg-gradient-to-tl from-[#DFCCA8] to-[#F7F1E3] shadow-inner">
+          <div class="w-full h-full rounded-full border-2 border-[#B9A278]/70 flex flex-col items-center justify-center bg-gradient-to-tl from-[#DFCCA8] to-[#F7F1E3] shadow-inner pointer-events-none">
             <span class="font-serif italic font-semibold text-2xl text-sage-deep tracking-wider">M &amp; S</span>
             <span class="text-[9px] uppercase tracking-[0.2em] text-sage-dark font-semibold mt-0.5">Tap Seal</span>
           </div>
@@ -197,9 +204,9 @@
         <button
           id="open-invite-text-btn"
           type="button"
-          class="mt-6 px-6 py-2.5 rounded-full bg-cream text-sage-deep font-medium text-xs sm:text-sm tracking-[0.18em] uppercase shadow-md hover:bg-cream-light transition active:scale-95 flex items-center gap-2"
+          class="mt-6 px-6 py-3 rounded-full bg-cream text-sage-deep font-medium text-xs sm:text-sm tracking-[0.18em] uppercase shadow-md hover:bg-cream-light transition active:scale-95 flex items-center gap-2"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
           </svg>
           Tap to Open Invitation
@@ -221,7 +228,7 @@
   <!-- ========================================================= -->
   <!-- MAIN INVITATION CONTENT (REVEALED AFTER ENVELOPE OPENS)   -->
   <!-- ========================================================= -->
-  <main id="invitation-content" class="max-w-xl mx-auto px-3 sm:px-5 py-6 sm:py-10 space-y-8 opacity-0 transition-opacity duration-1000">
+  <main id="invitation-content" class="max-w-xl mx-auto px-3 sm:px-5 py-6 sm:py-10 space-y-8 opacity-0 transition-opacity duration-700">
 
     <!-- ======================================================= -->
     <!-- CARD 1: MAIN INVITATION & CEREMONY                      -->
@@ -479,7 +486,7 @@
             </div>
 
             <div>
-              <label for="guest-notes" class="block text-[11px] uppercase tracking-wider text-cream/85 mb-1">Message to us!</label>
+              <label for="guest-notes" class="block text-[11px] uppercase tracking-wider text-cream/85 mb-1">Message / Notes (Optional)</label>
               <input
                 id="guest-notes"
                 type="text"
@@ -488,7 +495,6 @@
               />
             </div>
 
-            <!-- Primary Submit to Google Sheets -->
             <button
               type="submit"
               id="submit-rsvp-btn"
@@ -500,12 +506,10 @@
               <span id="submit-rsvp-label">Confirm RSVP Online</span>
             </button>
 
-            <!-- Confirmation Banner after submitting -->
             <div id="rsvp-success-box" class="hidden rounded-xl bg-cream/15 border border-cream/40 px-3.5 py-2.5 text-center text-xs text-cream">
               Thank you! Your RSVP has been recorded on our guest list.
             </div>
 
-            <!-- Secondary Options: SMS or Copy for Messenger -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
               <a
                 id="sms-rsvp-link"
@@ -643,12 +647,13 @@
   </main>
 
   <script>
-    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
-    const GOOGLE_SCRIPT_URL = https://script.google.com/macros/s/AKfycbzFYP7_D9x_XOmnYcJjM8L6T1IoC-ds0tBB5RrPWc6Zia44IBs5hmqQb3Dp8BzI4KBs0A/exec;
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL INSIDE THE SINGLE QUOTES BELOW
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/library/d/1xY1eFyx1eFwL6Nw0uFusj_cWjbhLEsXThQ5F4P_ODrAn4tUgzcqnhjvd/1';
 
     function showToast(message) {
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
       toastMsg.textContent = message;
       toast.classList.remove('opacity-0', 'translate-y-3');
       toast.classList.add('opacity-100', 'translate-y-0');
@@ -667,6 +672,7 @@
     function updateAudioUI() {
       const label = document.getElementById('audio-status-label');
       const bars = document.getElementById('eq-bars');
+      if (!label || !bars) return;
       if (musicPlaying) {
         label.textContent = 'Music On';
         bars.classList.add('eq-playing');
@@ -676,16 +682,28 @@
       }
     }
 
-    async function startMusicLoop() {
+    function startMusicLoop() {
       if (!bgMusic) return;
       try {
         bgMusic.volume = 0.5;
-        await bgMusic.play();
-        musicPlaying = true;
+        bgMusic.load();
+        const playPromise = bgMusic.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => {
+            musicPlaying = true;
+            updateAudioUI();
+          }).catch(() => {
+            musicPlaying = false;
+            updateAudioUI();
+          });
+        } else {
+          musicPlaying = true;
+          updateAudioUI();
+        }
       } catch (_) {
         musicPlaying = false;
+        updateAudioUI();
       }
-      updateAudioUI();
     }
 
     function stopMusicLoop() {
@@ -695,33 +713,52 @@
       updateAudioUI();
     }
 
-    document.getElementById('audio-toggle-btn').addEventListener('click', async () => {
-      if (musicPlaying) {
-        stopMusicLoop();
-      } else {
-        await startMusicLoop();
-      }
-    });
-
-    function openInvitation() {
-      const overlay = document.getElementById('envelope-overlay');
-      const mainContent = document.getElementById('invitation-content');
-      const audioBtn = document.getElementById('audio-toggle-btn');
-
-      overlay.classList.add('opening');
-      startMusicLoop();
-
-      setTimeout(() => {
-        overlay.classList.add('opened');
-        mainContent.classList.remove('opacity-0');
-        mainContent.classList.add('opacity-100');
-        audioBtn.classList.remove('hidden');
-        triggerReveal();
-      }, 380);
+    const audioBtn = document.getElementById('audio-toggle-btn');
+    if (audioBtn) {
+      audioBtn.addEventListener('click', () => {
+        if (musicPlaying) {
+          stopMusicLoop();
+        } else {
+          startMusicLoop();
+        }
+      });
     }
 
-    document.getElementById('open-invite-btn').addEventListener('click', openInvitation);
-    document.getElementById('open-invite-text-btn').addEventListener('click', openInvitation);
+    let invitationOpened = false;
+    function openInvitation(e) {
+      if (e) e.preventDefault();
+      if (invitationOpened) return;
+      invitationOpened = true;
+
+      const overlay = document.getElementById('envelope-overlay');
+      const mainContent = document.getElementById('invitation-content');
+
+      startMusicLoop();
+
+      if (overlay) {
+        overlay.classList.add('opening');
+        setTimeout(() => {
+          overlay.classList.add('opened');
+          setTimeout(() => {
+            overlay.style.display = 'none';
+          }, 750);
+        }, 250);
+      }
+
+      if (mainContent) {
+        mainContent.classList.remove('opacity-0');
+        mainContent.classList.add('opacity-100');
+      }
+      if (audioBtn) {
+        audioBtn.classList.remove('hidden');
+      }
+      triggerReveal();
+    }
+
+    const openSealBtn = document.getElementById('open-invite-btn');
+    const openTextBtn = document.getElementById('open-invite-text-btn');
+    if (openSealBtn) openSealBtn.addEventListener('click', openInvitation);
+    if (openTextBtn) openTextBtn.addEventListener('click', openInvitation);
 
     // Countdown timer for Jan 27, 2027 3:30 PM Manila (+08:00)
     const weddingTarget = new Date('2027-01-27T15:30:00+08:00').getTime();
